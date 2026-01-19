@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO LIST</title>
+
+</head>
+<body>
+    <label>Today 's Task:</label><br><br>
+    <textarea id="taskInput" rows="30" cols="40"></textarea><br>
+    <button onclick="addTask()">Add Task</button>
+    <button onclick="clearTasks()">delete</button>
+    
+    <button onclick="clearTask()">clear task</button>
+    <h3>Your task:</h3>
+    <ul id="taskList"></ul>
+    <script>
+function addTask() {
+    let task = document.getElementById("taskInput").value;
+
+    if (task.trim() === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+    let list = document.getElementById("taskList");
+    let li = document.createElement("li");
+
+    let span = document.createElement("span");
+    span.textContent = task;
+
+    // clicking the list item removes it
+    li.onclick = function () {
+        li.remove();
+    };
+
+    // TICK button
+    let tickBtn = document.createElement("button");
+    tickBtn.textContent = "✔️";
+    tickBtn.style.marginLeft = "10px";
+
+    tickBtn.onclick = function (e) {
+        e.stopPropagation();  // stop list click delete
+        span.style.textDecoration =
+            span.style.textDecoration === "line-through" ? "" : "line-through";
+    };
+
+    li.appendChild(span);
+    li.appendChild(tickBtn);
+   
+
+    list.appendChild(li);
+    document.getElementById("taskInput").value = "";
+}
+
+function clearTasks() {
+    document.getElementById("taskInput").value = "";
+}
+
+function clearTask() {
+    document.getElementById("taskList").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
